@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Turinq — prévia do perfil</title>
+<link rel="stylesheet" href="estilo.css">
+<style>
+  /* Prévia do perfil no celular. O grid do Instagram mostra cada post em 3:4 (corta as laterais
+     do 4:5). Ordem: o mais recente fica no canto de cima à esquerda. */
+  .perfil { width: 1080px; background: #fff; color: #0b0e16; font-family: -apple-system, "Manrope", sans-serif; }
+  .topo { display: flex; align-items: center; gap: 64px; padding: 56px 48px 28px; }
+  .avatar { width: 230px; height: 230px; border-radius: 50%; object-fit: cover; flex: none; }
+  .nums { display: flex; flex: 1; justify-content: space-around; text-align: center; font-size: 30px; }
+  .nums b { display: block; font-size: 40px; }
+  .bio { padding: 0 48px 28px; font-size: 31px; line-height: 1.4; }
+  .bio b { font-size: 32px; }
+  .bio .cat { color: #737373; }
+  .bio a { color: #00376b; font-weight: 600; }
+  .botoes { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; padding: 0 48px 36px; }
+  .botoes span { background: #efefef; border-radius: 16px; text-align: center; padding: 20px; font-weight: 700; font-size: 28px; }
+  .destaques { display: flex; gap: 40px; padding: 0 48px 40px; }
+  .destaques figure { text-align: center; font-size: 24px; }
+  .destaques img { width: 150px; height: 150px; border-radius: 50%; object-fit: cover; border: 3px solid #dbdbdb; padding: 5px; background: #fff; display: block; margin-bottom: 12px; }
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3px; border-top: 1px solid #dbdbdb; padding-top: 3px; }
+  .grid img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; display: block; }
+</style>
+</head>
+<body>
+<article class="peca perfil" data-nome="previa-perfil" style="height:auto">
+  <div class="topo">
+    <img class="avatar" src="exportar/perfil.png">
+    <div class="nums"><div><b>9</b>posts</div><div><b>—</b>seguidores</div><div><b>—</b>seguindo</div></div>
+  </div>
+  <div class="bio">
+    <b>Turinq · Tecnologia e Desenvolvimento</b><br>
+    <span class="cat">Empresa de software</span><br>
+    Sites, sistemas e geotecnologia há 20+ anos.<br>
+    ▲ Portais sindicais ▲ Sistemas sob medida ▲ GIS<br>
+    ↓ Fale com quem desenvolve<br>
+    <a>wa.me/5522997793222</a>
+  </div>
+  <div class="botoes"><span>Seguir</span><span>WhatsApp</span></div>
+  <div class="destaques">
+    <figure><img src="exportar/destaque-sites.png">Sites</figure>
+    <figure><img src="exportar/destaque-sindical.png">Sindical</figure>
+    <figure><img src="exportar/destaque-gis.png">GIS</figure>
+    <figure><img src="exportar/destaque-projetos.png">Projetos</figure>
+    <figure><img src="exportar/destaque-contato.png">Contato</figure>
+  </div>
+  <!-- escuro e claro em diagonal: o perfil inteiro lê como um padrão, não como posts soltos -->
+  <div class="grid">
+    <img src="exportar/post-06-chamada.png"><img src="exportar/post-05-processo.png"><img src="exportar/capa-reels.png">
+    <img src="exportar/post-04-projeto.png"><img src="exportar/carrossel-sindical-1.png"><img src="exportar/post-02-numeros.png">
+    <img src="exportar/post-03-sindical.png"><img src="exportar/carrossel-gis-1.png"><img src="exportar/post-01-apresentacao.png">
+  </div>
+</article>
+</body>
+</html>

@@ -1,0 +1,111 @@
+/* Identidade da Turinq no Instagram — mesmo sistema do site (app/globals.css).
+   Cada peça é um "quadro" do mapa: cantos de visor, coordenadas e minutagem em mono,
+   curvas de nível, a faceta como marcador e os objetos 3D do site. */
+
+@font-face { font-family: "Unbounded"; font-weight: 600; src: url(/node_modules/@fontsource/unbounded/files/unbounded-latin-600-normal.woff2) format("woff2"); }
+@font-face { font-family: "Unbounded"; font-weight: 700; src: url(/node_modules/@fontsource/unbounded/files/unbounded-latin-700-normal.woff2) format("woff2"); }
+@font-face { font-family: "Unbounded"; font-weight: 800; src: url(/node_modules/@fontsource/unbounded/files/unbounded-latin-800-normal.woff2) format("woff2"); }
+@font-face { font-family: "Manrope"; font-weight: 400; src: url(/node_modules/@fontsource/manrope/files/manrope-latin-400-normal.woff2) format("woff2"); }
+@font-face { font-family: "Manrope"; font-weight: 500; src: url(/node_modules/@fontsource/manrope/files/manrope-latin-500-normal.woff2) format("woff2"); }
+@font-face { font-family: "Manrope"; font-weight: 700; src: url(/node_modules/@fontsource/manrope/files/manrope-latin-700-normal.woff2) format("woff2"); }
+@font-face { font-family: "JetBrains Mono"; font-weight: 400; src: url(/node_modules/@fontsource/jetbrains-mono/files/jetbrains-mono-latin-400-normal.woff2) format("woff2"); }
+@font-face { font-family: "JetBrains Mono"; font-weight: 500; src: url(/node_modules/@fontsource/jetbrains-mono/files/jetbrains-mono-latin-500-normal.woff2) format("woff2"); }
+
+:root {
+  --night: #0b0e16;
+  --night-surface: #121725;
+  --paper: #f2f3f6;
+  --silver: #e9ecf2;
+  --silver-300: #c9ced9;
+  --ink: #1a1d29;
+  --brand: #4e5472;
+  --brand-light: #8fa3c7;
+  --steel: #3f6a8a;
+  --gis: #7fd1c7;
+
+  --display: "Unbounded", sans-serif;
+  --sans: "Manrope", sans-serif;
+  --mono: "JetBrains Mono", monospace;
+
+  /* margem segura: o grid do perfil corta as laterais (mostra 3:4) */
+  --m: 96px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: #2a2d36; font-family: var(--sans); -webkit-font-smoothing: antialiased; padding: 40px; display: flex; flex-wrap: wrap; gap: 40px; }
+
+.peca { position: relative; overflow: hidden; flex: none; width: 1080px; height: 1350px; }
+.peca.quadrado { height: 1080px; }
+.peca.story { height: 1920px; }
+
+.noite { background: var(--night); color: #fff; --acento: var(--gis); --suave: rgba(255, 255, 255, 0.72); --linha: rgba(255, 255, 255, 0.16); }
+.papel { background: var(--paper); color: var(--ink); --acento: var(--steel); --suave: rgba(26, 29, 41, 0.72); --linha: rgba(26, 29, 41, 0.14); }
+.prata { background: var(--silver); color: var(--ink); --acento: var(--steel); --suave: rgba(26, 29, 41, 0.72); --linha: rgba(26, 29, 41, 0.14); }
+
+/* ---------- visor: cantos de enquadramento ---------- */
+.visor { position: absolute; inset: 48px; pointer-events: none; z-index: 5; }
+.visor::before, .visor::after, .visor i::before, .visor i::after {
+  content: ""; position: absolute; width: 44px; height: 44px; border-color: var(--acento); border-style: solid; border-width: 0;
+}
+.visor::before { top: 0; left: 0; border-top-width: 3px; border-left-width: 3px; }
+.visor::after { top: 0; right: 0; border-top-width: 3px; border-right-width: 3px; }
+.visor i::before { bottom: 0; left: 0; border-bottom-width: 3px; border-left-width: 3px; }
+.visor i::after { bottom: 0; right: 0; border-bottom-width: 3px; border-right-width: 3px; }
+
+/* ---------- HUD (topo e base) ---------- */
+.hud { position: absolute; left: var(--m); right: var(--m); z-index: 6; display: flex; justify-content: space-between; align-items: center;
+  font-family: var(--mono); font-size: 22px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--suave); font-variant-numeric: tabular-nums; }
+.hud.topo { top: 84px; }
+.hud.base { bottom: 84px; }
+.story .hud.topo { top: 260px; }
+.story .hud.base { bottom: 360px; }
+.hud b { color: var(--acento); font-weight: 500; }
+.ponto { display: inline-block; width: 12px; height: 12px; border-radius: 50%; background: var(--acento); margin-right: 14px; vertical-align: 1px; box-shadow: 0 0 0 6px color-mix(in srgb, var(--acento) 25%, transparent); }
+
+/* ---------- marca ---------- */
+.monograma, .wordmark { display: block; background: currentColor; -webkit-mask: center / contain no-repeat; mask: center / contain no-repeat; }
+.monograma { -webkit-mask-image: url(assets/svg/monograma.svg); mask-image: url(assets/svg/monograma.svg); aspect-ratio: 191.76 / 192.58; }
+.wordmark { -webkit-mask-image: url(assets/svg/wordmark.svg); mask-image: url(assets/svg/wordmark.svg); aspect-ratio: 458.13 / 115; }
+.assinatura { display: flex; align-items: center; gap: 18px; }
+.assinatura .monograma { width: 52px; }
+.assinatura .wordmark { width: 150px; }
+
+/* ---------- tipografia ---------- */
+.rotulo { font-family: var(--mono); font-size: 24px; letter-spacing: 0.26em; text-transform: uppercase; color: var(--acento); }
+.titulo { font-family: var(--display); font-weight: 600; letter-spacing: -0.025em; line-height: 1.02; text-wrap: balance; }
+.t-xl { font-size: 124px; }
+.t-l { font-size: 98px; }
+.t-m { font-size: 76px; }
+.t-s { font-size: 56px; }
+.realce { color: var(--acento); }
+.texto { font-size: 38px; line-height: 1.42; color: var(--suave); text-wrap: pretty; }
+.texto.menor { font-size: 32px; }
+
+/* triângulo da faceta, o marcador do site */
+.faceta { display: inline-block; width: 26px; height: 23px; background: var(--acento); clip-path: polygon(50% 0, 100% 100%, 0 100%); flex: none; }
+.lista { list-style: none; display: grid; gap: 26px; }
+.lista li { display: flex; align-items: center; gap: 26px; font-size: 38px; font-weight: 500; }
+
+.pilula { display: inline-flex; align-items: center; gap: 16px; border-radius: 999px; padding: 26px 44px; font-weight: 700; font-size: 34px; }
+.noite .pilula { background: #fff; color: var(--night); }
+.papel .pilula, .prata .pilula { background: var(--night); color: #fff; }
+.pilula.contorno { background: transparent; color: inherit; border: 2px solid var(--linha); }
+
+/* ---------- fundos ---------- */
+.curvas { position: absolute; inset: 0; background: url(assets/svg/curvas-quadro.svg) center / cover no-repeat; opacity: 0.32; }
+.story .curvas { background-image: url(assets/svg/curvas-story.svg); }
+.papel .curvas, .prata .curvas { filter: brightness(0.55) saturate(0.6) hue-rotate(10deg); opacity: 0.22; }
+.curvas.esmaecer { -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 45%); mask-image: linear-gradient(to bottom, transparent 0%, #000 45%); }
+.grade { position: absolute; inset: 0; background-image: linear-gradient(var(--linha) 1px, transparent 1px), linear-gradient(90deg, var(--linha) 1px, transparent 1px); background-size: 108px 108px; opacity: 0.45; }
+.brilho { position: absolute; border-radius: 50%; filter: blur(120px); opacity: 0.4; background: var(--gis); }
+
+.obj { position: absolute; z-index: 1; }
+.obj.claro { filter: brightness(1.6) drop-shadow(0 0 40px rgba(127, 209, 199, 0.35)); }
+
+.conteudo { position: absolute; left: var(--m); right: var(--m); z-index: 4; }
+
+/* carrossel panorâmico: 5 slides recortam a mesma faixa de 5400 px */
+.panorama { position: absolute; inset: 0; background: url(assets/svg/curvas-panorama.svg) 0 0 / 5400px 1350px no-repeat; opacity: 0.34; }
+.contador { font-family: var(--mono); font-size: 24px; letter-spacing: 0.2em; color: var(--suave); }
+.arraste { display: inline-flex; align-items: center; gap: 18px; font-family: var(--mono); font-size: 24px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--acento); }
+.numero { font-family: var(--display); font-weight: 700; font-size: 220px; line-height: 0.9; letter-spacing: -0.04em; color: transparent; -webkit-text-stroke: 3px var(--acento); }
