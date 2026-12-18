@@ -87,9 +87,28 @@ Do primeiro ao último (o último fica no topo do perfil):
 4. `post-02-numeros`
 5. `carrossel-sindical-1…6` (6 imagens num post)
 6. `post-04-projeto`
-7. Reels de bastidores com `capa-reels`
+7. Reels de bastidores: vídeo pronto `reels-bastidores.mp4` (30 s, sem som) com a capa `capa-reels`
 8. `post-05-processo`
 9. `post-06-chamada`
+
+## Stories e destaques
+
+Cada destaque precisa de pelo menos um story. Os 11 stories já vêm separados por destaque:
+
+| Destaque | Stories |
+|---|---|
+| Sites | `story-11-site-novo` (adesivo Link para o site), `story-08-servicos` |
+| Sindical | `story-04-enquete` (adesivo Enquete), `story-02-pergunta` (adesivo Perguntas), `story-07-dica-sindical` |
+| GIS | `story-05-quiz-gis` (adesivo Quiz), depois `story-06-resposta-gis` |
+| Projetos | `story-09-projeto`, `story-10-bastidores` |
+| Contato | `story-03-whatsapp` (adesivo Link para wa.me/5522997793222) |
+| — | `story-01-novo-post`, depois de cada post |
+
+## Reels
+
+`reels-bastidores.mp4` é a home do site gravada quadro a quadro em 1080×1920, terminando na tela `reels-final`.
+Para gravar de novo: `npm run build && npx next start -p 3100`, então `node instagram/gerar-reels.mjs 810 /tmp/quadros` e
+`ffmpeg -framerate 30 -i /tmp/quadros/f%04d.jpg -loop 1 -t 3.5 -framerate 30 -i instagram/exportar/reels-final.png -f lavfi -t 31 -i anullsrc=r=44100:cl=stereo -filter_complex "[0:v]format=yuv420p[a];[1:v]format=yuv420p,fps=30[b];[a][b]xfade=transition=fade:duration=0.6:offset=26.4[v]" -map "[v]" -map 2:a -c:v libx264 -crf 19 -pix_fmt yuv420p -c:a aac -shortest -movflags +faststart instagram/exportar/reels-bastidores.mp4`.
 
 ## Legendas prontas
 
