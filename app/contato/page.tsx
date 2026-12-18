@@ -25,14 +25,27 @@ export default function ContatoPage() {
               href={c.href}
               target={c.kind === "whatsapp" ? "_blank" : undefined}
               rel={c.kind === "whatsapp" ? "noopener noreferrer" : undefined}
-              className="group rounded-3xl border border-ink/10 p-10 transition-colors hover:border-brand"
+              className="group min-w-0 rounded-3xl border border-ink/10 p-6 transition-colors hover:border-brand sm:p-10"
             >
               <p className="font-mono text-xs tracking-[0.24em] text-steel uppercase">{c.kind === "whatsapp" ? "WhatsApp" : "E-mail"}</p>
-              <p className="mt-6 font-display text-2xl font-semibold sm:text-3xl">
-                {c.kind === "whatsapp" ? "(22) 99779-3222" : c.label}
+              {/* O e-mail é longo: fonte menor e quebra onde precisar, senão estoura a tela no celular. */}
+              <p
+                className={`mt-6 font-display font-semibold [overflow-wrap:break-word] ${c.kind === "whatsapp" ? "text-2xl sm:text-3xl" : "text-lg sm:text-xl lg:text-2xl"}`}
+              >
+                {c.kind === "whatsapp" ? (
+                  "(22) 99779-3222"
+                ) : (
+                  // Quebra preferida depois do @ (nunca no meio do domínio).
+                  <>
+                    {c.label.split("@")[0]}@<wbr />
+                    {c.label.split("@")[1]}
+                  </>
+                )}
               </p>
               <p className="mt-4 leading-relaxed text-ink/75">{DESCRIPTIONS[c.kind]}</p>
-              <span className="mt-8 inline-block font-bold text-brand group-hover:underline">Abrir conversa →</span>
+              <span className="mt-8 inline-block font-bold text-brand group-hover:underline">
+                {c.kind === "whatsapp" ? "Abrir conversa →" : "Enviar e-mail →"}
+              </span>
             </a>
           ))}
           {site.address && (

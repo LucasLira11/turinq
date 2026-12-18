@@ -19,14 +19,12 @@ export const site: Site = {
   name: "Turinq",
   tagline: "Tecnologia e Desenvolvimento",
   whatsapp: "5522997793222",
-  // TODO(Lucas): e-mail de contato da Turinq
-  email: null,
+  email: "turinq.tecnologia@gmail.com",
   // TODO(Lucas): endereço / cidade
   address: null,
   // TODO(Lucas): ano de fundação
   foundedYear: null,
-  // TODO(Lucas): redes sociais (Instagram, LinkedIn...)
-  social: [],
+  social: [{ label: "Instagram @turinqtec", url: "https://www.instagram.com/turinqtec/" }],
   // TODO(Lucas): confirmar ferramentas além do ArcGIS (ArcGIS Pro / Online / Enterprise, QGIS...)
   gisTools: ["ArcGIS"],
   stats: [

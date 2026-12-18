@@ -42,3 +42,4 @@ next-env.d.ts
 
 # preview local do Claude Code
 /.claude/launch.json
+/entregas/

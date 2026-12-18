@@ -18,7 +18,7 @@ export default function Header() {
 
   return (
     <header className="fixed inset-x-0 top-0 z-40 px-4 pt-4 sm:px-6">
-      <div className="mx-auto flex h-14 max-w-7xl items-center justify-between rounded-full border border-ink/10 bg-paper/70 pr-2 pl-5 text-ink backdrop-blur-xl transition-colors duration-500 tone-dark:border-white/10 tone-dark:bg-night/60 tone-dark:text-white">
+      <div className="mx-auto flex h-14 max-w-7xl items-center justify-between rounded-full border border-ink/10 bg-paper/80 pr-2 pl-5 text-ink backdrop-blur-md transition-colors duration-500 tone-dark:border-white/10 tone-dark:bg-night/70 tone-dark:text-white">
         <Link
           href="/"
           aria-label="Turinq — início"

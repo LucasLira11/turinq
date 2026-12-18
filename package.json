@@ -11,7 +11,8 @@
     "test": "vitest run",
     "check": "npm run lint && npm run typecheck && npm run test && npm run build",
     "trace:logo": "node scripts/trace-logo.mjs",
-    "build:land": "node scripts/build-land-points.mjs"
+    "build:land": "node scripts/build-land-points.mjs",
+    "instagram": "node instagram/gerar.mjs"
   },
   "dependencies": {
     "@react-three/fiber": "^9.8.2",
@@ -23,16 +24,22 @@
     "three": "^0.186.1"
   },
   "devDependencies": {
+    "@fontsource/jetbrains-mono": "^5.3.1",
+    "@fontsource/manrope": "^5.3.2",
+    "@fontsource/unbounded": "^5.3.1",
     "@tailwindcss/postcss": "^4.2.2",
+    "@types/d3-contour": "^3.0.6",
     "@types/d3-geo": "^3.1.1",
     "@types/node": "^24.19.2",
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "@types/three": "^0.186.0",
     "@types/topojson-client": "^3.1.5",
+    "d3-contour": "^4.0.3",
     "d3-geo": "^3.1.1",
     "eslint": "^9",
     "eslint-config-next": "16.2.3",
+    "playwright": "^1.63.0",
     "postcss": "^8.5.9",
     "potrace": "^2.1.8",
     "tailwindcss": "^4.2.2",

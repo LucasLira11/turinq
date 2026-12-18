@@ -28,6 +28,7 @@ export default function FilmScroll({ children }: { children: ReactNode }) {
     // A partir daqui o filme controla fundo e tom; o script de antes da hidratação para (ToneScript).
     (window as unknown as { __turinqFilmReady?: boolean }).__turinqFilmReady = true;
     const snap = reduced || prefersReducedMotion();
+    const phone = window.matchMedia("(max-width: 639.98px)");
     const sections = Array.from(root.querySelectorAll<HTMLElement>("[data-act]"));
     const texts = sections.map((s) => s.querySelector<HTMLElement>("[data-act-text]"));
     let boxes: SectionBox[] = [];
@@ -62,9 +63,24 @@ export default function FilmScroll({ children }: { children: ReactNode }) {
       setProgress(shown);
       setBackdropColor(backgroundAt(shown));
       document.documentElement.dataset.tone = toneAt(shown);
+      const vh = window.innerHeight;
       boxes.forEach((b, i) => {
         const text = texts[i];
-        if (text) text.style.opacity = String(textOpacity(b.id, clamp01((y - b.top) / b.length), exits[i]));
+        if (!text) return;
+        // Celular: o cartão tem fundo próprio, então fica visível enquanto entra e sai da tela
+        // (sem tela vazia entre atos) e só esmaece ao subir para a faixa do 3D, sob o menu.
+        let opacity: number;
+        if (phone.matches) {
+          const r = text.getBoundingClientRect();
+          // A abertura é alta: esmaece pela borda de baixo, para os botões continuarem legíveis.
+          opacity =
+            b.id === "fechamento"
+              ? 1
+              : b.id === "abertura"
+                ? clamp01((r.bottom - vh * 0.3) / (vh * 0.2))
+                : clamp01((r.top - vh * 0.06) / (vh * 0.2));
+        } else opacity = textOpacity(b.id, clamp01((y - b.top) / b.length), exits[i]);
+        text.style.opacity = String(opacity);
       });
     };
 

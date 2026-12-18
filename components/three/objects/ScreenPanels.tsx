@@ -24,9 +24,12 @@ export default function ScreenPanels({ frame, morph = 1 }: Props) {
     () =>
       SCREEN_ORDER.map((kind) => {
         const canvas = document.createElement("canvas");
-        canvas.width = 512;
-        canvas.height = 320;
-        drawScreen(canvas.getContext("2d")!, kind, 512, 320);
+        // Desenha em 2x: a 512 px o texto das telas borra em tela de alta densidade.
+        canvas.width = 1024;
+        canvas.height = 640;
+        const ctx = canvas.getContext("2d")!;
+        ctx.scale(2, 2);
+        drawScreen(ctx, kind, 512, 320);
         const texture = new THREE.CanvasTexture(canvas);
         texture.colorSpace = THREE.SRGBColorSpace;
         texture.anisotropy = 4;

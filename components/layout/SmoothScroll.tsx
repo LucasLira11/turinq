@@ -30,7 +30,8 @@ export default function SmoothScroll() {
     const cancelIdle = onIdle(() => {
       import("lenis").then(({ default: LenisClass }) => {
         if (cancelled) return;
-        instance = new LenisClass({ autoRaf: true });
+        // lerp maior que o padrão (0,1): a página acompanha a roda do mouse sem parecer "pesada".
+        instance = new LenisClass({ autoRaf: true, lerp: 0.16 });
         lenis = instance;
       });
     }, 2500);
