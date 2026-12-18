@@ -93,12 +93,12 @@ Do primeiro ao último (o último fica no topo do perfil):
 
 ## Stories e destaques
 
-Cada destaque precisa de pelo menos um story. Os 11 stories já vêm separados por destaque:
+Cada destaque precisa de pelo menos um story. Os 13 stories já vêm separados por destaque:
 
 | Destaque | Stories |
 |---|---|
 | Sites | `story-11-site-novo` (adesivo Link para o site), `story-08-servicos` |
-| Sindical | `story-04-enquete` (adesivo Enquete), `story-02-pergunta` (adesivo Perguntas), `story-07-dica-sindical` |
+| Sindical | `story-12-cliente-sindiserf` e `story-13-sindiserf-site` (cliente real; prints de sindiserfrj.org.br em `assets/clientes/`), `story-04-enquete` (adesivo Enquete), `story-02-pergunta` (adesivo Perguntas), `story-07-dica-sindical` |
 | GIS | `story-05-quiz-gis` (adesivo Quiz), depois `story-06-resposta-gis` |
 | Projetos | `story-09-projeto`, `story-10-bastidores` |
 | Contato | `story-03-whatsapp` (adesivo Link para wa.me/5522997793222) |

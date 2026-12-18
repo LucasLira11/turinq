@@ -109,3 +109,10 @@ body { background: #2a2d36; font-family: var(--sans); -webkit-font-smoothing: an
 .contador { font-family: var(--mono); font-size: 24px; letter-spacing: 0.2em; color: var(--suave); }
 .arraste { display: inline-flex; align-items: center; gap: 18px; font-family: var(--mono); font-size: 24px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--acento); }
 .numero { font-family: var(--display); font-weight: 700; font-size: 220px; line-height: 0.9; letter-spacing: -0.04em; color: transparent; -webkit-text-stroke: 3px var(--acento); }
+
+/* ---------- mockups de cliente (prints reais do site do cliente) ---------- */
+.janela { position: absolute; z-index: 2; border-radius: 22px; overflow: hidden; background: #1c2232; box-shadow: 0 40px 100px rgba(0,0,0,.55), 0 0 0 2px rgba(255,255,255,.08); }
+.janela::before { content: ""; display: block; height: 46px; background: radial-gradient(circle at 30px 23px, #ff5f57 7px, transparent 8px), radial-gradient(circle at 56px 23px, #febc2e 7px, transparent 8px), radial-gradient(circle at 82px 23px, #28c840 7px, transparent 8px), #232a3d; }
+.janela img, .celular img { display: block; width: 100%; }
+.celular { position: absolute; z-index: 3; border-radius: 54px; padding: 14px; background: #0f131d; box-shadow: 0 40px 100px rgba(0,0,0,.6), inset 0 0 0 2px rgba(255,255,255,.12); }
+.celular img { border-radius: 42px; }
