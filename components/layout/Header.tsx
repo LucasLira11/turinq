@@ -22,10 +22,14 @@ export default function Header() {
         <Link
           href="/"
           aria-label="Turinq — início"
-          className="flex items-center gap-2.5 text-brand transition-colors tone-dark:text-white"
+          className="flex min-w-0 flex-1 text-brand transition-colors tone-dark:text-white"
         >
-          <Monogram className="h-7 w-7" />
-          <Wordmark className="w-[74px]" />
+          {/* Se o "turinq" não couber inteiro (tela estreita, letra grande no celular), ele desce
+              para uma segunda linha escondida e fica só o ícone, sem cortar letra no meio. */}
+          <span className="flex h-7 flex-wrap items-center gap-x-2.5 overflow-hidden">
+            <Monogram className="h-7 w-7 shrink-0" />
+            <Wordmark className="w-[74px] shrink-0" />
+          </span>
         </Link>
 
         <nav aria-label="Principal" className="hidden items-center gap-7 md:flex">
@@ -41,12 +45,12 @@ export default function Header() {
           ))}
         </nav>
 
-        <div className="flex items-center gap-2">
+        <div className="flex shrink-0 items-center gap-1 sm:gap-2">
           <a
             href={whatsappUrl()}
             target="_blank"
             rel="noopener noreferrer"
-            className="rounded-full bg-ink px-4 py-2.5 text-[13px] font-bold text-white transition-colors hover:bg-brand tone-dark:bg-white tone-dark:text-night tone-dark:hover:bg-gis"
+            className="rounded-full bg-ink px-3.5 py-2 text-xs font-bold whitespace-nowrap text-white sm:px-4 sm:py-2.5 sm:text-[13px] transition-colors hover:bg-brand tone-dark:bg-white tone-dark:text-night tone-dark:hover:bg-gis"
           >
             Fale conosco
           </a>
@@ -55,7 +59,9 @@ export default function Header() {
             aria-expanded={open}
             aria-controls="menu-mobile"
             onClick={() => setOpenOn(open ? null : pathname)}
-            className="rounded-full px-3 py-2.5 text-[13px] font-bold md:hidden"
+            // Largura fixa (em "em", acompanha a letra do aparelho): trocar "Menu" por "Fechar" não
+            // pode empurrar o "Fale conosco".
+            className="min-w-[5.2em] rounded-full px-2 py-2 text-center text-xs font-bold whitespace-nowrap sm:py-2.5 sm:text-[13px] md:hidden"
           >
             {open ? "Fechar" : "Menu"}
           </button>
