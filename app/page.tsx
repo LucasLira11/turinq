@@ -32,6 +32,7 @@ export default function Home() {
     url,
     logo: new URL("/logo-turinq.png", url).toString(),
     slogan: site.tagline,
+    ...(site.social.length ? { sameAs: site.social.map((s) => s.url) } : {}),
     contactPoint: {
       "@type": "ContactPoint",
       telephone: "+55-22-99779-3222",

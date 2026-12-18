@@ -125,7 +125,7 @@ Do primeiro ao último (o último fica no topo do perfil):
 > Do primeiro esboço ao sistema no ar: diagnóstico, projeto, entrega e suporte. Depois do lançamento, seguimos junto.
 
 **post-06 · chamada**
-> Vamos mapear o seu próximo projeto? WhatsApp (22) 99779-3222 — ou toque no link da bio.
+> Vamos mapear o seu próximo projeto? WhatsApp (22) 99779-3222 · turinq.tecnologia@gmail.com — ou toque no link da bio.
 
 Hashtags (3 a 5 por post, no fim da legenda): `#geotecnologia #gis #arcgis #sindicato
 #desenvolvimentoweb #sistemasweb #portalsindical #tecnologia`.
@@ -139,12 +139,12 @@ Sites, sistemas e geotecnologia há 20+ anos.
 ↓ Fale com quem desenvolve
 ```
 Link: WhatsApp (`wa.me/5522997793222`) ou o site, quando o domínio estiver no ar.
+Botões de contato do perfil: WhatsApp (22) 99779-3222 e e-mail turinq.tecnologia@gmail.com.
 
 ## Antes de postar, confira
 
-- O painel do slide 4 do carrossel GIS usa números **ilustrativos** (está escrito "Ilustrativo" no
-  HUD). Se tiver um caso real que possa mostrar, troque.
-- O `@turinq` nas peças é o arroba que imaginei; troque em `pecas.html` se for outro.
+- Nenhuma peça tem número inventado: os números que aparecem (20+, 15+, 98%, 5+) são os do
+  site. Se tiver um dado real de projeto para mostrar, ele pode entrar no slide 4 do carrossel GIS.
 - Coordenadas `22.00°S · 43.00°W` são as do mergulho do site (Sudeste do Brasil).
 
 ## Arquivos
