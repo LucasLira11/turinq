@@ -56,7 +56,10 @@ function noiseField(w, h, seed, cell) {
     }
   let min = Infinity;
   let max = -Infinity;
-  for (const v of values) (min = Math.min(min, v)), (max = Math.max(max, v));
+  for (const v of values) {
+    min = Math.min(min, v);
+    max = Math.max(max, v);
+  }
   return values.map((v) => (v - min) / (max - min));
 }
 
