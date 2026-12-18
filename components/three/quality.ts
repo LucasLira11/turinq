@@ -7,8 +7,10 @@ export const QUALITY_SETTINGS: Record<
   "high" | "low",
   { dpr: [number, number]; dust: number; landStride: number; terrainSegments: number }
 > = {
-  high: { dpr: [1, 2], dust: 600, landStride: 1, terrainSegments: 256 },
-  low: { dpr: [1, 1], dust: 300, landStride: 2, terrainSegments: 128 },
+  // No desktop 1,5x já é nítido; 2x numa tela grande quase dobra o trabalho da GPU por quadro.
+  high: { dpr: [1, 1.5], dust: 600, landStride: 1, terrainSegments: 256 },
+  // Celulares têm tela 2–3x: desenhar em 1x deixa o 3D pixelado. 2x é o teto nos dois níveis.
+  low: { dpr: [1, 2], dust: 300, landStride: 2, terrainSegments: 128 },
 };
 
 export function pickQuality(env: QualityEnv): Quality {

@@ -97,7 +97,7 @@ export default function FilmScene({ quality }: { quality: "high" | "low" }) {
       // meia-largura visível na distância da câmera do ato 4 (z = 7,5)
       const panelsHalfWidth = HALF_FOV_TAN * 7.5 * aspect;
       const panelsScale = mobile ? 0.55 : Math.min(0.9, Math.max(0.5, panelsHalfWidth * 0.2));
-      panels.current.position.set(mobile ? 0 : panelsHalfWidth * 0.42 * open, mobile ? 1.5 * open : 0, 0);
+      panels.current.position.set(mobile ? 0 : panelsHalfWidth * 0.42 * open, mobile ? 1.25 * open : 0, 0);
       panels.current.scale.setScalar(1 - (1 - panelsScale) * open);
     }
     // O globo só inclina com o mouse antes do mergulho: no território o ponto (-22, -43) precisa

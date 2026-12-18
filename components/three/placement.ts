@@ -7,7 +7,7 @@ export const HALF_FOV_TAN = Math.tan((20 * Math.PI) / 180);
 export function heroPlacement(aspect: number, distance = 4.2): { mobile: boolean; x: number; y: number; scale: number } {
   const mobile = aspect < 0.8;
   const k = distance / 4.2;
-  if (mobile) return { mobile, x: 0, y: 0.95 * k, scale: 0.4 * k };
+  if (mobile) return { mobile, x: 0, y: 0.78 * k, scale: 0.36 * k };
   const halfWidth = HALF_FOV_TAN * distance * aspect;
   // Desktop estreito (~800–1000 px): menor e encostado na borda, para não invadir o texto.
   if (aspect < 1.35) return { mobile, x: halfWidth * 0.66, y: 0, scale: 0.42 * k };

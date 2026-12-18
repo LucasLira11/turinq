@@ -6,6 +6,7 @@ import { Canvas, useThree } from "@react-three/fiber";
 import { sceneForPath } from "@/content/routes";
 import { useReducedMotion } from "@/lib/use-reduced-motion";
 import { film } from "./film/film-store";
+import AdaptiveDpr from "./AdaptiveDpr";
 import Poster from "./Poster";
 import { detectQualityEnv, pickQuality, QUALITY_SETTINGS, type Quality } from "./quality";
 import SceneSwitch from "./SceneSwitch";
@@ -59,7 +60,8 @@ export default function Stage() {
         <Canvas
           dpr={settings.dpr}
           frameloop={hidden || heroOut ? "never" : reduced ? "demand" : "always"}
-          gl={{ alpha: true, antialias: quality === "high", powerPreference: "high-performance" }}
+          // Em tela de alta densidade o antisserrilhamento quase não aparece e custa caro.
+          gl={{ alpha: true, antialias: quality === "high" && window.devicePixelRatio < 1.5, powerPreference: "high-performance" }}
           camera={{ position: [0, 0, 4.2], fov: 40, near: 0.01, far: 200 }}
           onCreated={({ gl }) => {
             // Em produção não espera a GPU confirmar cada shader (chamada síncrona que trava a thread).
@@ -72,6 +74,7 @@ export default function Stage() {
           }}
         >
           {reduced && <RenderOnChange />}
+          <AdaptiveDpr />
           <SceneSwitch scene={scene} quality={quality} />
         </Canvas>
       </div>

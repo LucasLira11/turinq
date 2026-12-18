@@ -27,7 +27,7 @@ export default function PanelsScene({ quality }: { quality: "high" | "low" }) {
     if (group.current) {
       // No desktop estreito os painéis sobem para o espaço acima do título (o hero alinha embaixo).
       const x = mobile ? 0 : halfWidth * (compact ? 0.55 : 0.42);
-      const y = mobile ? 1.6 : compact ? 1.3 : 0;
+      const y = mobile ? 1.35 : compact ? 1.3 : 0;
       group.current.position.set(x, y, 0);
       group.current.scale.setScalar(mobile ? 0.55 : compact ? 0.45 : Math.min(0.9, Math.max(0.5, halfWidth * 0.2)));
       group.current.rotation.y = Math.sin(clock.elapsedTime * 0.25) * 0.08 + pointer.x * 0.12;
